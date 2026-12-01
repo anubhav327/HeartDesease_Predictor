@@ -8,7 +8,7 @@ from sqlalchemy import create_engine,text,Column,Integer,String,DateTime,Float
 from dotenv import load_dotenv
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from fastapi.middleware.cors import CORSMiddleware
-from datetime import datetime
+from datetime import datetime ,timezone
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
@@ -20,7 +20,6 @@ with engine.connect() as conn:
     print(f"Connected to {version.split(",")[0]}")
 
 SessionLocal = sessionmaker(bind=engine)
-db = SessionLocal()
 
 class Base(DeclarativeBase):
     pass
@@ -41,7 +40,9 @@ class Heart_db(Base):
     Oldpeak	=Column(Float,nullable=False)
     ST_Slope = Column(String,nullable=False)
     prediction = Column(String,nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    probability = Column(Float, nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
 
 
 model = joblib.load("lr_heart.pkl")
@@ -101,17 +102,21 @@ def predict(p:patientData, db : Session = Depends(get_db)):
     cp_nap = 1 if p.ChestPainType == "NAP" else 0
     cp_ta =  1 if p.ChestPainType == "TA"  else 0
     features = [[Age,sexmap[p.Sex],bp,chol,
-                 p.FastingBS,RESTmap[p.RestingECG],hr,EAmap[p.ExerciseAngina],int(p.Oldpeak),
+                 p.FastingBS,RESTmap[p.RestingECG],hr,EAmap[p.ExerciseAngina],p.Oldpeak,
                  STmap[p.ST_Slope],cp_ata,cp_nap,cp_ta]]
     rlt = int(model.predict(features)[0])
+    prob = round(float(model.predict_proba(features)[0][1]) * 100, 2)
     result = "yes" if rlt==1 else "no"
 
     
-    record = Heart_db(**p.model_dump(), prediction = result)
+    record = Heart_db(**p.model_dump(), prediction = result, probability = prob)
     db.add(record)
     db.commit()
+    db.refresh(record) 
 
     return {
-        "prediction":result,
+        "record_id": record.id,
+        "prediction": result,
+        "risk_probability_percent": prob,
         "disclaimer":"Educational project, not medical advice."
     }
