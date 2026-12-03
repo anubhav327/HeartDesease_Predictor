@@ -37,7 +37,7 @@ An end-to-end Machine Learning classification pipeline and production REST API b
    ```
 3. **Start the FastAPI server:**
    ```bash
-   uvicorn main:app --reload
+   uvicorn app:app --reload
    ```
 4. **Test via Interactive Docs:**
    Open `http://127.0.0` in your browser to test the `POST /predict` endpoint.

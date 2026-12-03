@@ -1,7 +1,10 @@
-fastapi
-uvicorn
-scikit-learn
-numpy 
-pandas
-sqlalchemy 
-pydantic
+fastapi, 
+uvicorn, 
+sqlalchemy, 
+psycopg2-binary, 
+pydantic, 
+python-dotenv, 
+joblib, 
+scikit-learn,
+ numpy,
+ pandas
