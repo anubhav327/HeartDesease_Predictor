@@ -6,13 +6,13 @@ const API_BASE = "http://127.0.0.1:8000";
 let bpm = 75;
 let heartColor = "#38bdf8";
 
-const box = document.getElementById("canvas3d");
-if (box) {
-  const canvas = document.createElement("canvas");
-  canvas.width = box.clientWidth || 300;
-  canvas.height = box.clientHeight || 180;
-  box.appendChild(canvas);
-  const ctx = canvas.getContext("2d");
+let box = document.getElementById("canvas3d");
+if (!box) {
+  box = document.createElement("div");
+  box.id = "canvas3d";
+  box.style.cssText = "width: 100%; height: 180px; margin-bottom: 0.75rem;";
+  const card = document.querySelector(".result-card");
+  if (card) card.prepend(box);
 
   // Generate 3D parametric heart vertices
   const points = [];
