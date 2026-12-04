@@ -17,7 +17,7 @@ engine = create_engine(DATABASE_URL)
 
 with engine.connect() as conn:
     version = conn.execute(text("SELECT version()")).scalar()
-    print(f"Connected to {version.split(",")[0]}")
+    print(f"Connected to {version.split(',')[0]}")
 
 SessionLocal = sessionmaker(bind=engine)
 
