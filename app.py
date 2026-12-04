@@ -8,6 +8,7 @@ from sqlalchemy import create_engine,text,Column,Integer,String,DateTime,Float
 from dotenv import load_dotenv
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from datetime import datetime ,timezone
 load_dotenv()
 
@@ -95,6 +96,9 @@ STmap = {"Up":0,"Flat":1,"Down":2}
 @app.get("/Health")
 def Health():
     return{"status":"ok"}
+@app.get("/")
+def serve_frontend():
+    return FileResponse("index.html")
 @app.post("/predict")
 def predict(p:patientData, db : Session = Depends(get_db)):
     Age,  chol,bp, hr = scaler.transform([[p.Age,p.Cholesterol,p.RestingBP,p.MaxHR]])[0]
