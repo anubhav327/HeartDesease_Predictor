@@ -42,4 +42,7 @@ An end-to-end Machine Learning classification pipeline and production REST API b
 4. **Test via Interactive Docs:**
    Open `http://127.0.0` in your browser to test the `POST /predict` endpoint.
 
+5. **Deployed App link:**
+   APP URL https://heartdeseasepredictor.onrender.com
+
 > **Disclaimer:** This project is built for educational and portfolio demonstration purposes only and is not intended for clinical or medical diagnosis
