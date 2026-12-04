@@ -99,6 +99,9 @@ def Health():
 @app.get("/")
 def serve_frontend():
     return FileResponse("index.html")
+@app.get("/app.js")
+def serve_js():
+    return FileResponse("app.js")
 @app.post("/predict")
 def predict(p:patientData, db : Session = Depends(get_db)):
     Age,  chol,bp, hr = scaler.transform([[p.Age,p.Cholesterol,p.RestingBP,p.MaxHR]])[0]
