@@ -15,7 +15,7 @@ An end-to-end Machine Learning classification pipeline and production REST API b
 
 ## Project Structure
 ```text
-├── main.py              # FastAPI application & SQLAlchemy models
+├── app.py              # FastAPI application & SQLAlchemy models
 ├── training.ipynb       # Exploratory Data Analysis (EDA), preprocessing & model training
 ├── lr_heart.pkl         # Trained Logistic Regression model
 ├── scaler.pkl           # Fitted feature scaler
